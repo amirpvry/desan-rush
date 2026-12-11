@@ -307,8 +307,8 @@ function runner() {
   const showing=mode!=='running';
   const won=mode==='finished'&&challengeWon;
   const phase=performance.now()/1000;
-  const [x,y]=showing?[width*(width<=600?.44:.32),height*(width<=600?.59:.88)]:project(position,1);
-  const scale = showing?Math.min(width<=600?1.35:2.25,height/265):Math.min(1.28,.72+width/1600);
+  const [x,y]=showing?[width*(width<=600?.44:.32),height*(width<=600?(mode==="ready"?.45:.40):.88)]:project(position,1);
+  const scale = showing?Math.min(width<=600?1.15:2.25,height/265):Math.min(1.28,.72+width/1600);
   const cycle = mode==='running' ? Math.sin(elapsed*17) : Math.sin(phase*(won?9:2))*.7;
   const lift = jump ? Math.sin((1-jump/.72)*Math.PI)*height*.18 : 0;
   ellipse('#201828',x,y+2,31*scale,8*scale);
